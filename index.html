@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adiviná el Número</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f9f9f9;
+      padding: 50px;
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    #juego {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 100px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 10px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    #mensaje {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="juego">
+    <h1>Adiviná el número</h1>
+    <p>Estoy pensando en un número del 1 al 100.</p>
+    <input type="number" id="intento" min="1" max="100" />
+    <button onclick="verificarNumero()">Probar</button>
+    <p id="mensaje"></p>
+    <button onclick="reiniciarJuego()">Reiniciar</button>
+  </div>
+
+  <script>
+    let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+
+    function verificarNumero() {
+      const intento = Number(document.getElementById("intento").value);
+      const mensaje = document.getElementById("mensaje");
+
+      if (!intento || intento < 1 || intento > 100) {
+        mensaje.textContent = "Ingresá un número válido entre 1 y 100.";
+        mensaje.style.color = "red";
+        return;
+      }
+
+      if (intento === numeroSecreto) {
+        mensaje.textContent = "¡Bien ahí! Adivinaste el número.";
+        mensaje.style.color = "green";
+      } else if (intento < numeroSecreto) {
+        mensaje.textContent = "Muy bajo. Probá con un número más alto.";
+        mensaje.style.color = "blue";
+      } else {
+        mensaje.textContent = "Muy alto. Probá con uno más bajo.";
+        mensaje.style.color = "orange";
+      }
+    }
+
+    function reiniciarJuego() {
+      numeroSecreto = Math.floor(Math.random() * 100) + 1;
+      document.getElementById("intento").value = "";
+      document.getElementById("mensaje").textContent = "";
+    }
+  </script>
+</body>
+</html>
